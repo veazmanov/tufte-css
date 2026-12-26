@@ -63,8 +63,8 @@ rather than colours of your own; anything generic belongs in this repo instead.
 
 ### As a Hugo theme
 
-The repository is also a Hugo theme (Hugo 0.158+). The theme serves this checkout's `tufte.css`,
-`theme.js` and fonts from `/tufte/`, so a site gets exactly the version its submodule is at.
+The repository is also a Hugo theme (Hugo 0.158+). The theme serves this checkout's `tufte.css`
+and `theme.js` from `/tufte/`, so a site gets exactly the version its submodule is at.
 
 ```bash
 git submodule add https://github.com/veazmanov/tufte-css.git themes/tufte-css
@@ -135,8 +135,9 @@ the features of Tufte CSS. The live version at
 [https://edwardtufte.github.io/tufte-css/](https://edwardtufte.github.io/tufte-css/)
 is the best overview of the project.
 
-To use Tufte CSS, just copy `tufte.css` and the `et-book` font
-directory to your project and add the following to your HTML doc's
+Tufte CSS uses the browser’s default serif font without downloading web fonts.
+
+Copy `tufte.css` to your project and add the following to your HTML doc's
 head block:
 
 ```html

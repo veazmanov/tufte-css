@@ -30,7 +30,7 @@ Finally, a reminder about the goal of this project. The web is not print. Webpag
 
 ## Getting Started
 
-To use Tufte CSS, copy `tufte.css` and the `et-book` directory of font files to your project directory, then add the following to your HTML document’s `head` block:
+To use Tufte CSS, copy `tufte.css` to your project directory, then add the following to your HTML document’s `head` block:
 
 ```html
 <link rel="stylesheet" href="tufte.css"/>
@@ -65,9 +65,7 @@ As a bonus, this excerpt regarding the use of headings provides an example of bl
 
 Although paper handouts obviously have a pure white background, the web is better served by the use of slightly off-white and off-black colors. This fork uses a warm paper palette: `#fffff8` for the page and a brown-black `#1a1712` for the ink, with a warm brown dark mode. Every colour is a `--tufte-` variable, listed in the README, so a project never needs colours of its own. We stick to the greyscale for text, reserving color for specific, careful use in figures and images, and a dark red accent for ornaments and the current page.
 
-In print, Tufte has used the proprietary Monotype Bembo[^bembo] font. A similar effect is achieved in digital formats with the now open-source ETBook[^etbook], which Tufte CSS supplies with a `@font-face` reference to a .ttf file. In case ETBook somehow doesn’t work, Tufte CSS shifts gracefully to other serif fonts like Palatino and Georgia.
-
-Also notice how Tufte CSS includes separate font files for bold (strong) and italic (emphasis), instead of relying on the browser to mechanically transform the text. This is typographic best practice.
+In print, Tufte has used the proprietary Monotype Bembo[^bembo] font. This fork uses the browser’s default serif font. The typeface varies across devices, but the text stays in place because no font needs to download.
 
 If you prefer sans-serifs, use the `sans` class. It relies on Gill Sans, Tufte’s sans-serif font of choice.
 {.sans}
@@ -230,4 +228,3 @@ Many thanks go to Edward Tufte for leading the way with his work. It is only thr
 [^vdqi]: [*The Visual Display of Quantitative Information*](https://www.edwardtufte.com/tufte/books_vdqi)
 [^later-books]: [*Beautiful Evidence*](https://www.edwardtufte.com/book/beautiful-evidence/)
 [^bembo]: See Tufte’s comment in the [Tufte book fonts](http://www.edwardtufte.com/bboard/q-and-a-fetch-msg?msg_id=0000Vt) thread.
-[^etbook]: [ETBook on GitHub](https://github.com/edwardtufte/et-book)

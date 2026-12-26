@@ -67,3 +67,14 @@ test('the demo page keeps links out of its sentences', async ({ page }) => {
         'section > p a[href]:not([href^="#"]):not(.sidenote a):not(.marginnote a)', els => els.length);
     expect(inline).toBe(0);
 });
+
+test('the demo uses the browser serif without downloading fonts', async ({ page }) => {
+    const fonts = [];
+    page.on('request', request => {
+        if (request.resourceType() === 'font') fonts.push(request.url());
+    });
+    await page.goto(fixture('../index'));
+    await page.evaluate(async () => { await document.fonts.ready; });
+    await expect(page.locator('body')).toHaveCSS('font-family', 'serif');
+    expect(fonts).toEqual([]);
+});
