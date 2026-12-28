@@ -5,8 +5,8 @@ title = "words"
 locale = "en-GB"
 
 [params]
-  description = "Essays and notes by Victor Elgersma-Azmanov"
-  author = "Victor Elgersma-Azmanov"
+  description = "Essays and notes by Victor Azmanov"
+  author = "Victor Azmanov"
   mainSections = ["posts"]
 
 [params.tufte]

@@ -79,7 +79,7 @@ theme = "tufte-css"
 
 [params]
   description = "Shown under the site title"
-  author = "Victor Elgersma-Azmanov"
+  author = "Victor Azmanov"
 
 [params.tufte]
   cookieDomain = "vjbe.net"        # share the light/dark choice across subdomains
