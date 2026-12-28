@@ -91,7 +91,8 @@ theme = "tufte-css"
   noClasses = false     # no syntax colours
 ```
 
-Every `h2` starts a new `<section>`, and Markdown footnotes (`[^1]`) become sidenotes. Shortcodes:
+Every `h2` starts a new `<section>`, and Markdown footnotes (`[^1]`) become sidenotes, as do label notes:
+a label like `[W1H]` in the text, with a later paragraph starting `[W1H]` (colon optional) holding the note. Shortcodes:
 `sidenote`, `marginnote`, `newthought`, `epigraph` (`author`, `source`; or `quote`s inside it), `quote`
 (`author`, `source` or `footer`, `cite`), `figure` (`src`, `alt`, `caption`, `class="fullwidth"`, `link`),
 `iframe` (`src`) and `links` (a Markdown list, as a list of links). The example site's post is this

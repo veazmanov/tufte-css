@@ -1,0 +1,30 @@
+{{- /* Label notes, the txt-publish convention: put a label like [W1H] in the text,
+       and the note in a paragraph of its own (anywhere later) that starts with the
+       same label, with or without a colon:
+
+           Huygens never published it [W1H] in his lifetime.
+
+           [W1H] The letter is in Œuvres complètes, vol. 4.
+
+       Each label becomes a numbered sidenote where it stands in the text, and the
+       note's paragraph is taken out. A bracketed word with no note paragraph is left
+       as it is, so ordinary [brackets] are safe. */ -}}
+{{- $c := . -}}
+{{- /* Leave code alone: hide the brackets inside <code> from the label search */ -}}
+{{- if findRE `<p>\[[A-Za-z0-9]` $c 1 -}}
+  {{- range seq 50 -}}
+    {{- $c = replaceRE `(<code[^>]*>(?:[^\[<]|<span[^>]*>|</span>)*)\[` "${1}&#91;" $c -}}
+  {{- end -}}
+{{- end -}}
+{{- range findRESubmatch `(?s)<p>\[([A-Za-z0-9][A-Za-z0-9_-]*)\]:?\s*(.*?)</p>\s*` $c -}}
+  {{- $label := index . 1 -}}
+  {{- $ref := printf "[%s]" $label -}}
+  {{- $rest := replace $c (index . 0) "" -}}
+  {{- if strings.Contains $rest $ref -}}
+    {{- $id := printf "sn-%s" (anchorize $label) -}}
+    {{- $html := printf `<label for="%s" class="margin-toggle sidenote-number"></label><input type="checkbox" id="%s" class="margin-toggle"/><span class="sidenote">%s</span>` $id $id (index . 2) -}}
+    {{- $c = replace $rest (printf " %s" $ref) $html -}}
+    {{- $c = replace $c $ref $html -}}
+  {{- end -}}
+{{- end -}}
+{{- return $c -}}

@@ -3,6 +3,9 @@
 {{- if ne site.Params.tufte.footnotesAsSidenotes false -}}
   {{- $c = partial "footnotes-to-sidenotes.html" $c -}}
 {{- end -}}
+{{- if ne site.Params.tufte.labelNotes false -}}
+  {{- $c = partial "label-notes.html" $c -}}
+{{- end -}}
 {{- $c = replaceRE `<h2([ >])` `</section><section><h2$1` $c -}}
 {{- $c = printf "<section>%s</section>" $c | replaceRE `<section>\s*</section>` "" -}}
 {{ $c | safeHTML }}

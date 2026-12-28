@@ -34,5 +34,7 @@
   cookieDomain = ""
   # Turn Markdown footnotes ([^1]) into sidenotes
   footnotesAsSidenotes = true
+  # Turn txt-publish label notes ([W1H] in the text, a "[W1H] …" paragraph later) into sidenotes
+  labelNotes = true
   # Show the print button beside the theme toggle
   printButton = true
