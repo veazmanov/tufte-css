@@ -22,9 +22,9 @@ Without Hugo, add these two tags to your HTML document’s `head` block. The sec
 
 ```html
 <link rel="stylesheet"
-      href="https://tufte.vjbe.net/2/tufte.css">
+      href="https://tufte.vjbe.net/3/tufte.css">
 <script defer
-        src="https://tufte.vjbe.net/2/theme.js"></script>
+        src="https://tufte.vjbe.net/3/theme.js"></script>
 ```
 
 Now you just have to use the provided CSS rules, and the Tufte CSS conventions described in this document. For best results, View Source and Inspect Element frequently.
@@ -44,6 +44,7 @@ The layout, the sidenotes and the class names come from the original, so most of
 - **Dark mode.** Both follow the reader’s system. This fork adds a button to override it.
 - **Colours.** The original’s are fixed. This fork has a warm palette, set with `--tufte-` variables you can change.
 - **Links.** The original puts them inside sentences. This fork puts them in sidenotes, or in a list at the end of a section.
+- **Tables.** The original leaves them mostly plain. This fork sets them like the tables in Tufte’s books.
 - **Printing.** The original has no print styles. This fork keeps the sidenotes on paper and prints the address of every external link.
 - **JavaScript.** The original has none. This fork has one small optional script, for the buttons and printing.
 - **Hugo.** This fork also works as a Hugo theme.
@@ -194,6 +195,28 @@ One obstacle to creating elegant figures on the web is the difficulty of handlin
 ```
 
 You can use this class on a `div` instead of a `figure`, with slightly different results but the same general effect. Experiment and choose depending on your application. In Hugo, the `iframe` shortcode writes the wrapper for you.
+
+## Tables
+
+Tufte’s tables have no grid and no shading. They are set in the same type as the text and are only as wide as they need to be. A plain `table` gets this treatment, with a hairline under its headings:{{< marginnote >}}From Edward Tufte, *Beautiful Evidence*, page 159.{{< /marginnote >}}
+
+| Publication | Entries |
+|---|---:|
+| *Science* | > 1,000 |
+| *Nature* | > 700 |
+| *New York Times* | 120 |
+| *Wall Street Journal* | 112 |
+| *Frankfurter Allgemeine Zeitung* | 98 |
+| *New England Journal of Medicine* | 53 |
+| *Asahi* | 40 |
+| *Financial Times* | 40 |
+| *The Economist* | 32 |
+| *Le Monde* | 28 |
+| 28 books on PowerPoint presentations (1997–2003) | 12 |
+| *Pravda* (1982) | 5 |
+{caption="Median number of entries in data matrices for statistical graphics in various publications, 2003"}
+
+In Markdown, `|---:|` puts a column on the right, and a line like `{caption="…"}` under the table gives it a title. The theme wraps every Markdown table, so a wide one scrolls sideways on a phone instead of stretching the page. Add `.fullwidth` to that line to let it run into the margin.
 
 ## Code
 

@@ -30,11 +30,11 @@
         <p>Add these two tags to your HTML document’s <code>head</code> block:</p>
 
         <pre><code>&lt;link rel="stylesheet"
-      href="https://tufte.vjbe.net/2/tufte.css"&gt;
+      href="https://tufte.vjbe.net/3/tufte.css"&gt;
 &lt;script defer
-        src="https://tufte.vjbe.net/2/theme.js"&gt;&lt;/script&gt;</code></pre>
+        src="https://tufte.vjbe.net/3/theme.js"&gt;&lt;/script&gt;</code></pre>
 
-        <p>The first is Tufte CSS. The second is optional: it adds the light/dark and print buttons. These addresses always give you the latest 2.x release. To keep your own copy instead, download <code>tufte.css</code> and <code>theme.js</code> from the repository and link to those.</p>
+        <p>The first is Tufte CSS. The second is optional: it adds the light/dark and print buttons. These addresses always give you the latest 3.x release. To keep your own copy instead, download <code>tufte.css</code> and <code>theme.js</code> from the repository and link to those.</p>
         <p>Then write your page inside an <code>article</code>, with a <code>section</code> for each part:</p>
 
         <pre><code>&lt;body&gt;
@@ -58,6 +58,7 @@
           <li><strong>Dark mode.</strong> Both follow the reader’s system. This fork adds a button to override it.</li>
           <li><strong>Colours.</strong> The original’s are fixed. This fork has a warm palette, set with <code>--tufte-</code> variables you can change.</li>
           <li><strong>Links.</strong> The original puts them inside sentences. This fork puts them in sidenotes, or in a list at the end of a section.</li>
+          <li><strong>Tables.</strong> The original leaves them mostly plain. This fork sets them like the tables in Tufte’s books.</li>
           <li><strong>Printing.</strong> The original has no print styles. This fork keeps the sidenotes on paper and prints the address of every external link.</li>
           <li><strong>JavaScript.</strong> The original has none. This fork has one small optional script, for the buttons and printing.</li>
           <li><strong>Hugo.</strong> This fork also works as a Hugo theme.</li>
@@ -168,6 +169,42 @@
   &lt;iframe width="853" height="480" src="https://www.youtube.com/embed/YslQ2625TR4" frameborder="0" allowfullscreen&gt;&lt;/iframe&gt;
 &lt;/figure&gt;</code></pre>
         <p>You can use this class on a <code>div</code> instead of a <code>figure</code>, with slightly different results but the same general effect. Experiment and choose depending on your application.</p>
+      </section>
+
+      <section>
+        <h2 id="tables">Tables</h2>
+        <p>Tufte’s tables have no grid and no shading. They are set in the same type as the text and are only as wide as they need to be. A plain <code>table</code> gets this treatment, with a hairline under its headings:<label for="mn-table" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-table" class="margin-toggle"/><span class="marginnote">From Edward Tufte, <em>Beautiful Evidence</em>, page 159.</span></p>
+        <table>
+          <caption>Median number of entries in data matrices for statistical graphics in various publications, 2003</caption>
+          <thead>
+            <tr><th>Publication</th><th class="num">Entries</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><em>Science</em></td><td class="num">&gt; 1,000</td></tr>
+            <tr><td><em>Nature</em></td><td class="num">&gt; 700</td></tr>
+            <tr><td><em>New York Times</em></td><td class="num">120</td></tr>
+            <tr><td><em>Wall Street Journal</em></td><td class="num">112</td></tr>
+            <tr><td><em>Frankfurter Allgemeine Zeitung</em></td><td class="num">98</td></tr>
+            <tr><td><em>New England Journal of Medicine</em></td><td class="num">53</td></tr>
+            <tr><td><em>Asahi</em></td><td class="num">40</td></tr>
+            <tr><td><em>Financial Times</em></td><td class="num">40</td></tr>
+            <tr><td><em>The Economist</em></td><td class="num">32</td></tr>
+            <tr><td><em>Le Monde</em></td><td class="num">28</td></tr>
+            <tr><td>28 books on PowerPoint presentations (1997–2003)</td><td class="num">12</td></tr>
+            <tr style="color: var(--tufte-accent)"><td><em>Pravda</em> (1982)</td><td class="num">5</td></tr>
+          </tbody>
+        </table>
+        <p>Put column headings in a <code>thead</code>, a title in a <code>caption</code>, and the class <code>num</code> on cells that hold numbers, so that they line up on the right:</p>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;Median number of entries&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Publication&lt;/th&gt;&lt;th class="num"&gt;Entries&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;New York Times&lt;/td&gt;&lt;td class="num"&gt;120&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        <p>A table with many columns can be too wide for a phone. Wrap it in a <code>div</code> with the class <code>table-wrapper</code>, and it scrolls sideways on its own instead of stretching the page. Add the class <code>fullwidth</code> to either one to let it run into the margin.</p>
       </section>
 
       <section>

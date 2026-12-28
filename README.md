@@ -31,6 +31,9 @@ Demo: https://tufte.vjbe.net/
   (`data-print-button="false"` leaves the print button out), or uses a `.theme-toggle` /
   `.print-button` already in the page.
 - **A page footer**: a `<footer>` straight inside `<body>` is set small and muted under a hairline.
+- **Tables as in Tufte's books**: the text's serif, as wide as the content, a hairline under the headings. `class="num"`
+  puts numbers on the right; a `<div class="table-wrapper">` lets a wide table scroll on a phone; `fullwidth` on either
+  lets it run into the margin.
 - **Small fixes**: sidenote markers ignore an indented paragraph's first-line indent; an image in
   a margin note sits above its caption and is dimmed in dark mode.
 - **Print as a first-class citizen**: always light; the sidenote layout is kept on paper (the
@@ -45,13 +48,13 @@ Demo: https://tufte.vjbe.net/
 Link the current major version from tufte.vjbe.net:
 
 ```html
-<link rel="stylesheet" href="https://tufte.vjbe.net/2/tufte.css">
+<link rel="stylesheet" href="https://tufte.vjbe.net/3/tufte.css">
 <!-- the toggle, print button and "Printed from" line; data-key, data-cookie-domain,
      data-print-button and data-print-source are optional -->
-<script src="https://tufte.vjbe.net/2/theme.js" data-cookie-domain="vjbe.net"></script>
+<script src="https://tufte.vjbe.net/3/theme.js" data-cookie-domain="vjbe.net"></script>
 ```
 
-`/2/` gets every 2.x release; `/2.4.1/` never changes. Or vendor it as a submodule:
+`/3/` gets every 3.x release; `/3.0.0/` never changes, and `/2/` stays at the last 2.x. Or vendor it as a submodule:
 
 ```bash
 git submodule add https://github.com/veazmanov/tufte-css.git <web-root>/tufte
@@ -80,7 +83,7 @@ theme = "tufte-css"
 
 [params.tufte]
   cookieDomain = "vjbe.net"        # share the light/dark choice across subdomains
-  # source = "https://tufte.vjbe.net/2/"   # load the released CSS instead of the theme's copy
+  # source = "https://tufte.vjbe.net/3/"   # load the released CSS instead of the theme's copy
   # footnotesAsSidenotes = false
   # printButton = false
   # dateFormat = ":date_long"

@@ -87,3 +87,26 @@ test('the demo loads ET Book only after the page, and only for its sample', asyn
     await expect(page.locator('.et-book-sample')).toHaveCSS('font-family', /ET Book sample/);
     expect(fonts).toEqual([true]);
 });
+
+test('a table is as wide as its content, with numbers on the right', async ({ page }) => {
+    await page.goto(fixture('tables'));
+    const width = sel => page.$eval(sel, el => el.getBoundingClientRect().width);
+    expect(await width('#small')).toBeLessThan(await width('#text'));
+    await expect(page.locator('#small th').first()).toHaveCSS('text-align', 'left');
+    await expect(page.locator('#small td.num')).toHaveCSS('text-align', 'right');
+});
+
+test('a wide table scrolls inside its wrapper on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(fixture('tables'));
+    expect(await page.$eval('#wide', el => el.scrollWidth > el.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('a wide table is not cut off on paper', async ({ page }) => {
+    await page.setViewportSize({ width: 680, height: 1000 }); // A4 less its margins
+    await page.emulateMedia({ media: 'print' });
+    await page.goto(fixture('tables'));
+    await expect(page.locator('#wide')).toHaveCSS('overflow-x', 'visible');
+    expect(await page.$eval('#wide table', el => el.getBoundingClientRect().right <= window.innerWidth)).toBe(true);
+});

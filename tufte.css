@@ -205,8 +205,7 @@ blockquote footer {
 }
 
 section > p,
-section > footer,
-section > table {
+section > footer {
     width: 55%;
 }
 
@@ -353,9 +352,71 @@ table.fullwidth {
     width: 100%;
 }
 
+/* [vjbe] Tables as in Tufte's books: the text's own serif, only as wide as the content needs, and no grid,
+   just a hairline under the headings. Columns of numbers go on the right: class="num" on each cell, or |---:|
+   in Markdown. A table that may be too wide for a phone goes in a <div class="table-wrapper">, and scrolls. */
+table {
+    border-collapse: collapse;
+    margin: 1.5rem 0 2rem;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+section > table:not(.fullwidth),
+div.table-wrapper:not(.fullwidth) {
+    max-width: 55%;
+}
+
 div.table-wrapper {
     overflow-x: auto;
-    font-family: "Trebuchet MS", "Gill Sans", "Gill Sans MT", sans-serif;
+    margin: 1.5rem 0 2rem;
+}
+
+div.table-wrapper > table {
+    margin: 0;
+}
+
+caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.05em;
+}
+
+th,
+td {
+    padding: 0.25rem 2rem 0.25rem 0;
+    vertical-align: top;
+}
+
+th:last-child,
+td:last-child {
+    padding-right: 0;
+}
+
+th {
+    font-weight: 400;
+    font-style: italic;
+}
+
+th:not([align]) {
+    text-align: left;
+}
+
+thead th {
+    vertical-align: bottom;
+    border-bottom: 1px solid var(--tufte-muted);
+}
+
+thead + tbody > tr:first-child > * {
+    padding-top: 0.5rem;
+}
+
+th.num,
+td.num {
+    text-align: right;
+    white-space: nowrap;
 }
 
 .sans {
@@ -454,9 +515,18 @@ label.margin-toggle:not(.sidenote-number) {
 
     hr,
     section > p,
-    section > footer,
-    section > table {
+    section > footer {
         width: 100%;
+    }
+
+    section > table:not(.fullwidth),
+    div.table-wrapper:not(.fullwidth) {
+        max-width: 100%;
+    }
+
+    th,
+    td {
+        padding-right: 1.25rem;
     }
 
     pre > code {
@@ -516,11 +586,6 @@ label.margin-toggle:not(.sidenote-number) {
 
     label {
         cursor: pointer;
-    }
-
-    div.table-wrapper,
-    table {
-        width: 85%;
     }
 
     img {
@@ -703,6 +768,22 @@ body > footer ul {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
         overflow-x: visible;
+    }
+
+    /* Paper doesn't scroll: a wide table runs into the margin, below any notes there, and is set tighter */
+    div.table-wrapper:not(.fullwidth) {
+        max-width: 100%;
+    }
+
+    div.table-wrapper {
+        clear: right;
+        overflow: visible;
+    }
+
+    div.table-wrapper th,
+    div.table-wrapper td {
+        padding-right: 1rem;
+        overflow-wrap: anywhere;
     }
 
     /* An embedded video becomes a pointer to it */

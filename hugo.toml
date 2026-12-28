@@ -25,7 +25,7 @@
 [params.tufte]
   # Where tufte.css and theme.js come from:
   #   ""  (the default) the copy in this theme, served from /tufte/
-  #   "https://tufte.vjbe.net/2/" the latest 2.x release instead
+  #   "https://tufte.vjbe.net/3/" the latest 3.x release instead
   source = ""
   # Share the light/dark choice across subdomains, e.g. "vjbe.net"
   cookieDomain = ""
