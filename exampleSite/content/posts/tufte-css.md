@@ -50,9 +50,15 @@ The layout, the sidenotes and the class names come from the original, so most of
 
 ### Why not ET Book? {#differences--et-book}
 
-ET Book is a beautiful typeface, and we think it is a good choice for a PDF, where the font travels inside the file and the page looks the same everywhere. The web is different: every reader has to download the font before seeing it. Each style of ET Book is about 43 KB, and the original uses up to four of them. When the font arrives late, the text changes shape while you are reading it.
+ET Book is a beautiful typeface, and we think it is a good choice for a PDF, where the font travels inside the file and the page looks the same everywhere. The web is different: every reader has to download the font before seeing it. Each style of ET Book is about 44 KB, and the original uses up to four of them. When the font arrives late, the text changes shape while you are reading it.
 
 We think a web page should send as little as possible, so this fork uses the serif font the reader already has. The text appears at once and stays put. The cost is that the page looks slightly different from one device to another. If you would rather have ET Book, load it yourself and set `font-family` on `body` in your own stylesheet.
+
+Judge for yourself. Here is the same sentence twice. Once the rest of this page had loaded, it downloaded one style of ET Book in the background, just for the second.
+
+{{< et-book-sample >}}
+
+Is the difference worth the download? A page in the original style can need up to four of these.
 
 - [ET Book](https://github.com/edwardtufte/et-book)
 {.links}
@@ -171,13 +177,13 @@ Tufte emphasizes tight integration of graphics with text. Data, graphs, and figu
 
 Figures should try to use the `figure` element, which by default are constrained to the main column. Don’t wrap figures in a paragraph tag. Any label or margin note goes in a regular margin note inside the figure. For example, most of the time one should introduce a figure directly into the main flow of discussion, like so:
 
-{{< figure src="/img/exports-imports.png" alt="Exports and Imports to and from Denmark & Norway from 1700 to 1780" caption="From Edward Tufte, *Visual Display of Quantitative Information*, page 92." >}}
+{{< figure src="/img/exports-imports.webp" alt="Exports and Imports to and from Denmark & Norway from 1700 to 1780" caption="From Edward Tufte, *Visual Display of Quantitative Information*, page 92." >}}
 
-{{< marginnote >}}![Image of a Rhinoceros](/img/rhino.png)F.J. Cole, “The History of Albrecht Dürer’s Rhinoceros in Zooological Literature,” *Science, Medicine, and History: Essays on the Evolution of Scientific Thought and Medical Practice* (London, 1953), ed. E. Ashworth Underwood, 337-356. From page 71 of Edward Tufte’s *Visual Explanations*.{{< /marginnote >}} But tight integration of graphics with text is central to Tufte’s work even when those graphics are ancillary to the main body of a text. In many of those cases, a margin figure may be most appropriate. To place figures in the margin, just wrap an image (or whatever) in a margin note inside a `p` tag, as seen to the right of this paragraph.
+{{< marginnote >}}![Image of a Rhinoceros](/img/rhino.webp)F.J. Cole, “The History of Albrecht Dürer’s Rhinoceros in Zooological Literature,” *Science, Medicine, and History: Essays on the Evolution of Scientific Thought and Medical Practice* (London, 1953), ed. E. Ashworth Underwood, 337-356. From page 71 of Edward Tufte’s *Visual Explanations*.{{< /marginnote >}} But tight integration of graphics with text is central to Tufte’s work even when those graphics are ancillary to the main body of a text. In many of those cases, a margin figure may be most appropriate. To place figures in the margin, just wrap an image (or whatever) in a margin note inside a `p` tag, as seen to the right of this paragraph.
 
 If you need a full-width figure, give it the `fullwidth` class. Make sure that’s inside an `article`, and it will take up (almost) the full width of the screen. This approach is demonstrated below using Edward Tufte’s English translation of the Napoleon’s March data visualization. From *Beautiful Evidence*, page 122-124.
 
-{{< figure src="/img/napoleons-march.png" alt="Figurative map of the successive losses of the French Army in the Russian campaign, 1812-1813" class="fullwidth" >}}
+{{< figure src="/img/napoleons-march.webp" alt="Figurative map of the successive losses of the French Army in the Russian campaign, 1812-1813" class="fullwidth" >}}
 
 One obstacle to creating elegant figures on the web is the difficulty of handling different screen sizes, especially on the fly. Embedded `iframe` elements are particularly troublesome. For these instances we provide a helper class, `iframe-wrapper`, the most common use for which is probably YouTube videos, e.g.
 
@@ -221,11 +227,11 @@ Tufte CSS provides support for Edward Tufte and Adam Schwartz’s ImageQuilts. S
 
 This is an ImageQuilt surveying Chinese calligraphy, placed in a full-width figure to accomodate its girth:
 
-{{< figure src="/img/imagequilt-chinese-calligraphy.png" alt="Image of Chinese Calligraphy" class="fullwidth" >}}
+{{< figure src="/img/imagequilt-chinese-calligraphy.webp" alt="Image of Chinese Calligraphy" class="fullwidth" >}}
 
 Here is an ImageQuilt of 47 animal sounds over and over, in a figure constrained to the main text region. This quilt has ragged edges, but the image itself is of course still rectangular.
 
-{{< figure src="/img/imagequilt-animal-sounds.png" alt="Image of animal sounds" >}}
+{{< figure src="/img/imagequilt-animal-sounds.webp" alt="Image of animal sounds" >}}
 
 - [ImageQuilts](http://imagequilts.com/)
 - [ET forum announcement thread on ImageQuilts](http://www.edwardtufte.com/bboard/q-and-a-fetch-msg?msg_id=0003wk)

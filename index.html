@@ -63,8 +63,14 @@
           <li><strong>Hugo.</strong> This fork also works as a Hugo theme.</li>
         </ul>
         <h3 id="differences--et-book">Why not ET Book?</h3>
-        <p>ET Book is a beautiful typeface, and we think it is a good choice for a PDF, where the font travels inside the file and the page looks the same everywhere. The web is different: every reader has to download the font before seeing it. Each style of ET Book is about 43 KB, and the original uses up to four of them. When the font arrives late, the text changes shape while you are reading it.</p>
+        <p>ET Book is a beautiful typeface, and we think it is a good choice for a PDF, where the font travels inside the file and the page looks the same everywhere. The web is different: every reader has to download the font before seeing it. Each style of ET Book is about 44 KB, and the original uses up to four of them. When the font arrives late, the text changes shape while you are reading it.</p>
         <p>We think a web page should send as little as possible, so this fork uses the serif font the reader already has. The text appears at once and stays put. The cost is that the page looks slightly different from one device to another. If you would rather have ET Book, load it yourself and set <code>font-family</code> on <code>body</code> in your own stylesheet.</p>
+        <p>Judge for yourself. Here is the same sentence twice. Once the rest of this page had loaded, it downloaded one style of ET Book in the background, just for the second.</p>
+        <p><small>Your browser’s serif</small><br>A note belongs in the margin, beside the words it explains, not at the foot of page 276.</p>
+        <p><small>ET Book</small><br><span class="et-book-sample">A note belongs in the margin, beside the words it explains, not at the foot of page 276.</span></p>
+        <p class="et-book-status" role="status">ET Book needs JavaScript to load here, so both sentences are in your browser’s serif.</p>
+        <script src="demo/et-book.js" defer></script>
+        <p>Is the difference worth the download? A page in the original style can need up to four of these.</p>
         <ul class="links">
           <li><a href="https://github.com/edwardtufte/et-book">ET Book</a></li>
         </ul>
@@ -149,13 +155,13 @@
         <p>Figures should try to use the <code>figure</code> element, which by default are constrained to the main column. Don’t wrap figures in a paragraph tag. Any label or margin note goes in a regular margin note inside the figure. For example, most of the time one should introduce a figure directly into the main flow of discussion, like so:</p>
         <figure>
           <label for="mn-exports-imports" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-exports-imports" class="margin-toggle"/><span class="marginnote">From Edward Tufte, <em>Visual Display of Quantitative Information</em>, page 92.</span>
-          <img src="img/exports-imports.png" alt="Exports and Imports to and from Denmark & Norway from 1700 to 1780" />
+          <img src="img/exports-imports.webp" width="1400" height="988" loading="lazy" alt="Exports and Imports to and from Denmark & Norway from 1700 to 1780" />
         </figure>
 
-        <p><label for="mn-figure-1" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-figure-1" class="margin-toggle"/><span class="marginnote"><img src="img/rhino.png" alt="Image of a Rhinoceros"/>F.J. Cole, “The History of Albrecht Dürer’s Rhinoceros in Zooological Literature,” <em>Science, Medicine, and History: Essays on the Evolution of Scientific Thought and Medical Practice</em> (London, 1953), ed. E. Ashworth Underwood, 337-356. From page 71 of Edward Tufte’s <em>Visual Explanations</em>.</span> But tight integration of graphics with text is central to Tufte’s work even when those graphics are ancillary to the main body of a text. In many of those cases, a margin figure may be most appropriate. To place figures in the margin, just wrap an image (or whatever) in a margin note inside a <code>p</code> tag, as seen to the right of this paragraph.</p>
+        <p><label for="mn-figure-1" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-figure-1" class="margin-toggle"/><span class="marginnote"><img src="img/rhino.webp" width="1000" height="740" loading="lazy" alt="Image of a Rhinoceros"/>F.J. Cole, “The History of Albrecht Dürer’s Rhinoceros in Zooological Literature,” <em>Science, Medicine, and History: Essays on the Evolution of Scientific Thought and Medical Practice</em> (London, 1953), ed. E. Ashworth Underwood, 337-356. From page 71 of Edward Tufte’s <em>Visual Explanations</em>.</span> But tight integration of graphics with text is central to Tufte’s work even when those graphics are ancillary to the main body of a text. In many of those cases, a margin figure may be most appropriate. To place figures in the margin, just wrap an image (or whatever) in a margin note inside a <code>p</code> tag, as seen to the right of this paragraph.</p>
         <p>If you need a full-width figure, give it the <code>fullwidth</code> class. Make sure that’s inside an <code>article</code>, and it will take up (almost) the full width of the screen. This approach is demonstrated below using Edward Tufte’s English translation of the Napoleon’s March data visualization. From <em>Beautiful Evidence</em>, page 122-124.</p>
         <figure class="fullwidth">
-          <img src="img/napoleons-march.png" alt="Figurative map of the successive losses of the French Army in the Russian campaign, 1812-1813" />
+          <img src="img/napoleons-march.webp" width="2200" height="1085" loading="lazy" alt="Figurative map of the successive losses of the French Army in the Russian campaign, 1812-1813" />
         </figure>
         <p>One obstacle to creating elegant figures on the web is the difficulty of handling different screen sizes, especially on the fly. Embedded <code>iframe</code> elements are particularly troublesome. For these instances we provide a helper class, <code>iframe-wrapper</code>, the most common use for which is probably YouTube videos, e.g.</p>
         <pre><code>&lt;figure class="iframe-wrapper"&gt;
@@ -191,9 +197,9 @@
         <h2 id="imagequilts">ImageQuilts</h2>
         <p>Tufte CSS provides support for Edward Tufte and Adam Schwartz’s ImageQuilts. See the ET forum announcement thread, linked below, for more on quilts. Some have ragged edges, others straight. Include these images just as you would any other <code>figure</code>.</p>
         <p>This is an ImageQuilt surveying Chinese calligraphy, placed in a full-width figure to accomodate its girth:</p>
-        <figure class="fullwidth"><img src="img/imagequilt-chinese-calligraphy.png" alt="Image of Chinese Calligraphy"/></figure>
+        <figure class="fullwidth"><img src="img/imagequilt-chinese-calligraphy.webp" width="1138" height="610" loading="lazy" alt="Image of Chinese Calligraphy"/></figure>
         <p>Here is an ImageQuilt of 47 animal sounds over and over, in a figure constrained to the main text region. This quilt has ragged edges, but the image itself is of course still rectangular.</p>
-        <figure><img src="img/imagequilt-animal-sounds.png" alt="Image of animal sounds"/></figure>
+        <figure><img src="img/imagequilt-animal-sounds.webp" width="1080" height="1057" loading="lazy" alt="Image of animal sounds"/></figure>
         <ul class="links">
           <li><a href="http://imagequilts.com/">ImageQuilts</a></li>
           <li><a href="http://www.edwardtufte.com/bboard/q-and-a-fetch-msg?msg_id=0003wk">ET forum announcement thread on ImageQuilts</a></li>

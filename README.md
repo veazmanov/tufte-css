@@ -51,7 +51,7 @@ Link the current major version from tufte.vjbe.net:
 <script src="https://tufte.vjbe.net/2/theme.js" data-cookie-domain="vjbe.net"></script>
 ```
 
-`/2/` gets every 2.x release; `/2.4.0/` never changes. Or vendor it as a submodule:
+`/2/` gets every 2.x release; `/2.4.1/` never changes. Or vendor it as a submodule:
 
 ```bash
 git submodule add https://github.com/veazmanov/tufte-css.git <web-root>/tufte
@@ -113,84 +113,34 @@ hugo server -s exampleSite --themesDir ../.. -t tufte-css
 ### Pulling in upstream changes
 
 ```bash
+git remote add upstream https://github.com/edwardtufte/tufte-css.git   # once per checkout
 git fetch upstream && git merge upstream/gh-pages
 ```
 
+### Testing
+
+Tests use [Playwright](https://playwright.dev/) to check computed styles, printing and the demo page.
+Set up once with `npm install && npx playwright install chromium`, then run `npm test`. The fixtures in
+`tests/` are plain HTML files: open one in a browser to look at a feature on its own.
+
+### Contributing
+
+Open an issue or a pull request on [this fork](https://github.com/veazmanov/tufte-css) for anything listed
+above. For the original stylesheet, see
+[its contribution guidelines](https://github.com/edwardtufte/tufte-css#contributing).
+
 ---
 
-Tufte CSS
-=========
-Edward Tufte uses a distinctive style in his handouts: simple, with well-set
-typography, extensive sidenotes, and tight integration of graphics and
-charts. `tufte-css` brings that style to HTML documents.
-
-This project is directly inspired by and
-based on [Tufte-LaTeX](https://tufte-latex.github.io/tufte-latex/) and the
+The original Tufte CSS
+----------------------
+Edward Tufte uses a distinctive style in his handouts: simple, with well-set typography, extensive
+sidenotes, and tight integration of graphics and charts. Dave Liepmann's
+[Tufte CSS](https://edwardtufte.github.io/tufte-css/) brings that style to HTML documents. It is inspired by
+and based on [Tufte-LaTeX](https://tufte-latex.github.io/tufte-latex/) and the
 [R Markdown Tufte Handout](http://rmarkdown.rstudio.com/examples/tufte-handout.pdf).
 
-
-Getting Started
--
-The file *index.html* is a self-describing demonstration document that walks through
-the features of Tufte CSS. The live version at
-[https://edwardtufte.github.io/tufte-css/](https://edwardtufte.github.io/tufte-css/)
-is the best overview of the project.
-
-Tufte CSS uses the browser’s default serif font without downloading web fonts.
-
-Copy `tufte.css` to your project and add the following to your HTML doc's
-head block:
-
-```html
-<link rel="stylesheet" href="tufte.css"/>
-```
-
-All other files in the repository can be ignored, as they are merely
-used by the demonstration document.
-
-
-Project Scope and Status
--
-Tufte CSS is specifically a CSS-only solution for styling HTML for the web.
-
-That means that JavaScript solutions, although often superior to pure CSS, are out of scope for this project and will not be used. Also out of scope are handling printed versions of web pages and integration with static site generators or other formats. Thankfully, all these useful applications can be well served by separate work that builds on top of Tufte CSS.
-
-This project is maintained but not under active development. It is considered essentially feature-complete. Refactoring and new functionality are a very low priority. However, contributions are still welcome to fix bugs or add functionality.
-
-
-Testing
--
-Tests use [Playwright](https://playwright.dev/) to assert computed CSS properties. `npm install` to set up, `npm test` to run. Fixtures in `tests/` are plain HTML files — open one directly in a browser to inspect a feature in isolation.
-
-
-Deploying
--
-1. Make changes
-2. From shell: `npm run build`
-3. Bump version in *package.json*
-4. From shell: `npm publish`
-
-
-Contributing
--
-If you notice something wrong or broken, let us know by opening an
-issue, or better yet, a pull request with how you think it should be
-fixed.
-
-Please document your issues and fixes thoroughly. This means a clear
-description of the concern, steps on how to reproduce it, and (if
-possible) before and after screenshots and links to prior discussions
-or commits. Please keep pull requests to one change at a time.
-
-Fixes and new functionality should be tested against `index.html` on
-screens as small as an iPhone 4 and as big as, well, as big as you use
-normally. (If you don't have a mobile device handy, fake different
-devices with your browser's developer tools.)
-
-See the Issues page, especially [Help
-Wanted](https://github.com/edwardtufte/tufte-css/labels/help%20wanted),
-for opportunities to contribute.
-
+The original is CSS only, and leaves JavaScript, printing and static site generators to other projects. This
+fork adds all three; the demo page has [a section on how the two differ](https://tufte.vjbe.net/#differences).
 
 Contributors
 -

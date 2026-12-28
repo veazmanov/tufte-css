@@ -26,7 +26,7 @@ mkdir -p "dist/$version" "dist/$major"
 files=(tufte.css tufte.min.css theme.js LICENSE)
 cp -R "${files[@]}" "dist/$version/"
 cp -R "${files[@]}" "dist/$major/"
-cp -R "${files[@]}" index.html img dist/
+cp -R "${files[@]}" index.html img demo dist/
 
 deploy dist tufte
 

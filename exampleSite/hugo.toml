@@ -33,3 +33,7 @@ locale = "en-GB"
 [[module.mounts]]
   source = "../img"
   target = "static/img"
+# and the ET Book comparison from demo/
+[[module.mounts]]
+  source = "../demo"
+  target = "static/demo"

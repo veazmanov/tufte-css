@@ -68,13 +68,22 @@ test('the demo page keeps links out of its sentences', async ({ page }) => {
     expect(inline).toBe(0);
 });
 
-test('the demo uses the browser serif without downloading fonts', async ({ page }) => {
+test('tufte.css downloads no fonts', async ({ page }) => {
+    const css = require('fs').readFileSync(path.resolve(__dirname, '..', 'tufte.css'), 'utf8');
+    expect(css).not.toContain('@font-face');
+    await page.goto(fixture('../index'));
+    await expect(page.locator('body')).toHaveCSS('font-family', 'serif');
+});
+
+test('the demo loads ET Book only after the page, and only for its sample', async ({ page }) => {
     const fonts = [];
+    let loaded = false;
+    page.on('load', () => { loaded = true; });
     page.on('request', request => {
-        if (request.resourceType() === 'font') fonts.push(request.url());
+        if (/\.woff2?$/.test(request.url())) fonts.push(loaded);
     });
     await page.goto(fixture('../index'));
-    await page.evaluate(async () => { await document.fonts.ready; });
-    await expect(page.locator('body')).toHaveCSS('font-family', 'serif');
-    expect(fonts).toEqual([]);
+    await expect(page.locator('.et-book-status')).toContainText(/ET Book has loaded|download and took|cache/);
+    await expect(page.locator('.et-book-sample')).toHaveCSS('font-family', /ET Book sample/);
+    expect(fonts).toEqual([true]);
 });

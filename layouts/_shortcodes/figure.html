@@ -13,7 +13,7 @@
   <label for="{{ $id }}" class="margin-toggle">&#8853;</label><input type="checkbox" id="{{ $id }}" class="margin-toggle"/><span class="marginnote">{{ . | $.Page.RenderString }}</span>
   {{- end }}{{ end }}
   {{- $width := "" }}{{ with .Get "width" }}{{ $width = printf ` width="%s"` . }}{{ end }}
-  {{- $img := printf `<img src="%s" alt="%s"%s>` $src (.Get "alt" | default "") $width }}
+  {{- $img := printf `<img src="%s" alt="%s"%s loading="lazy">` $src (.Get "alt" | default "") $width }}
   {{ with .Get "link" }}<a href="{{ . }}" class="no-url">{{ $img | safeHTML }}</a>{{ else }}{{ $img | safeHTML }}{{ end }}
   {{- with .Get "caption" }}{{ if $full }}
   <figcaption>{{ . | $.Page.RenderString }}</figcaption>
