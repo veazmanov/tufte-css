@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release to tufte.vjbe.net (run with `npm run release`, which builds tufte.min.css first).
+# Release to tufte.vjbe.net (run with `npm run release`, which builds tufte.min.css and runs the tests first).
 #
 # Lays out dist/ as
 #   /                 the demo page and the latest release
@@ -23,7 +23,7 @@ fi
 
 rm -rf dist
 mkdir -p "dist/$version" "dist/$major"
-files=(tufte.css tufte.min.css theme.js et-book LICENSE)
+files=(tufte.css tufte.min.css theme.js LICENSE)
 cp -R "${files[@]}" "dist/$version/"
 cp -R "${files[@]}" "dist/$major/"
 cp -R "${files[@]}" index.html img dist/

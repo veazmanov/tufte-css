@@ -51,7 +51,7 @@ Link the current major version from tufte.vjbe.net:
 <script src="https://tufte.vjbe.net/2/theme.js" data-cookie-domain="vjbe.net"></script>
 ```
 
-`/2/` gets every 2.x release; `/2.3.0/` never changes. Or vendor it as a submodule:
+`/2/` gets every 2.x release; `/2.4.0/` never changes. Or vendor it as a submodule:
 
 ```bash
 git submodule add https://github.com/veazmanov/tufte-css.git <web-root>/tufte
@@ -108,7 +108,7 @@ hugo server -s exampleSite --themesDir ../.. -t tufte-css
 
 1. Bump `version` in `package.json` (major for anything that changes how existing pages look).
 2. `npm test` (rebuilds `tufte.min.css`), then commit.
-3. `npm run release`: builds `dist/`, deploys it with `deploy dist tufte`, tags and pushes `v<version>`.
+3. `npm run release`: runs the tests again and stops if any fail, builds `dist/`, deploys it with `deploy dist tufte`, tags and pushes `v<version>`.
 
 ### Pulling in upstream changes
 

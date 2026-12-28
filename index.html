@@ -15,33 +15,59 @@
       <h1 id="tufte-css">Tufte CSS</h1>
       <p class="subtitle">Victor Azmanov, after Dave Liepmann</p>
       <section>
-        <p class="no-print"><span class="newthought">This is a fork</span> of Tufte CSS. It adds a light/dark toggle and a print button (bottom left), print styles, Gemini-style links, and <code>box-sizing: border-box</code>. Try the buttons: the dark theme follows your system until you pick one, and the printout is always black on white, with the address under every link.</p>
+        <p><span class="newthought">Tufte CSS is a stylesheet</span> that makes a web page read like one of Edward Tufte’s books: a calm column of text, notes in the margin beside the sentence they belong to, and pictures close to the words about them. You write ordinary HTML, add one stylesheet, and use a handful of class names. This page is made with it, and shows each feature with the code behind it.</p>
+        <p>This is Victor Azmanov’s fork of Dave Liepmann’s original. It downloads no fonts, prints well, and lets the reader choose between light and dark.</p>
+        <p class="no-print">Try the two buttons at the bottom left. One switches between light and dark; until you use it, the page follows your system. The other prints the page, always dark on white, with the address of every external link.</p>
         <p class="print-source"></p>
         <ul class="links">
           <li><a href="https://github.com/veazmanov/tufte-css">This fork: veazmanov/tufte-css</a></li>
           <li><a href="https://github.com/edwardtufte/tufte-css">Upstream: edwardtufte/tufte-css</a></li>
         </ul>
       </section>
-      <section>
-        <p>Tufte CSS provides tools to style web articles using the ideas demonstrated by Edward Tufte’s books and handouts. Tufte’s style is known for its simplicity, extensive use of sidenotes, tight integration of graphics with text, and carefully chosen typography.</p>
-        <p>Tufte CSS was created by Dave Liepmann and is now an Edward Tufte project. The original idea was cribbed from Tufte-LaTeX and R Markdown’s Tufte Handout format. We give hearty thanks to all the people who have contributed to those projects.</p>
-        <p>If you see anything that Tufte CSS could improve, we welcome your contribution in the form of an issue or pull request on the GitHub project, after reading its contribution guidelines.</p>
-        <p>Finally, a reminder about the goal of this project. The web is not print. Webpages are not books. Therefore, the goal of Tufte CSS is not to say “websites should look like this interpretation of Tufte’s books” but rather “here are some techniques Tufte developed that we’ve found useful in print; maybe you can find a way to make them useful on the web”. Tufte CSS is merely a sketch of one way to implement this particular set of ideas. It should be a starting point, not a design goal, because any project should present their information as best suits their particular circumstances.</p>
-        <ul class="links">
-          <li><a href="http://www.daveliepmann.com">Dave Liepmann</a></li>
-          <li><a href="https://tufte-latex.github.io/tufte-latex/">Tufte-LaTeX</a></li>
-          <li><a href="http://rmarkdown.rstudio.com/tufte_handout_format.html">R Markdown’s Tufte Handout format</a></li>
-          <li><a href="https://github.com/edwardtufte/tufte-css#contributing">Tufte CSS contribution guidelines</a></li>
-        </ul>
-      </section>
 
       <section>
         <h2 id="getting-started">Getting Started</h2>
-        <p>To use Tufte CSS, copy <code>tufte.css</code> to your project directory, then add the following to your HTML document’s <code>head</code> block:</p>
+        <p>Add these two tags to your HTML document’s <code>head</code> block:</p>
 
-        <pre><code>&lt;link rel="stylesheet" href="tufte.css"/&gt;</code></pre>
+        <pre><code>&lt;link rel="stylesheet"
+      href="https://tufte.vjbe.net/2/tufte.css"&gt;
+&lt;script defer
+        src="https://tufte.vjbe.net/2/theme.js"&gt;&lt;/script&gt;</code></pre>
 
-        <p>Now you just have to use the provided CSS rules, and the Tufte CSS conventions described in this document. For best results, View Source and Inspect Element frequently.</p>
+        <p>The first is Tufte CSS. The second is optional: it adds the light/dark and print buttons. These addresses always give you the latest 2.x release. To keep your own copy instead, download <code>tufte.css</code> and <code>theme.js</code> from the repository and link to those.</p>
+        <p>Then write your page inside an <code>article</code>, with a <code>section</code> for each part:</p>
+
+        <pre><code>&lt;body&gt;
+  &lt;article&gt;
+    &lt;h1&gt;My Page&lt;/h1&gt;
+    &lt;section&gt;
+      &lt;h2&gt;First Section&lt;/h2&gt;
+      &lt;p&gt;Some text.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/body&gt;</code></pre>
+
+        <p>The rest of this page describes what else you can use. To see how any part of it is made, use View Source or Inspect Element in your browser.</p>
+      </section>
+
+      <section>
+        <h2 id="differences">How This Fork Differs</h2>
+        <p>The layout, the sidenotes and the class names come from the original, so most of what you know about one applies to the other. These are the main changes:</p>
+        <ul>
+          <li><strong>Fonts.</strong> The original downloads ET Book. This fork uses the browser’s own serif, so there is nothing to download.</li>
+          <li><strong>Dark mode.</strong> Both follow the reader’s system. This fork adds a button to override it.</li>
+          <li><strong>Colours.</strong> The original’s are fixed. This fork has a warm palette, set with <code>--tufte-</code> variables you can change.</li>
+          <li><strong>Links.</strong> The original puts them inside sentences. This fork puts them in sidenotes, or in a list at the end of a section.</li>
+          <li><strong>Printing.</strong> The original has no print styles. This fork keeps the sidenotes on paper and prints the address of every external link.</li>
+          <li><strong>JavaScript.</strong> The original has none. This fork has one small optional script, for the buttons and printing.</li>
+          <li><strong>Hugo.</strong> This fork also works as a Hugo theme.</li>
+        </ul>
+        <h3 id="differences--et-book">Why not ET Book?</h3>
+        <p>ET Book is a beautiful typeface, and we think it is a good choice for a PDF, where the font travels inside the file and the page looks the same everywhere. The web is different: every reader has to download the font before seeing it. Each style of ET Book is about 43 KB, and the original uses up to four of them. When the font arrives late, the text changes shape while you are reading it.</p>
+        <p>We think a web page should send as little as possible, so this fork uses the serif font the reader already has. The text appears at once and stays put. The cost is that the page looks slightly different from one device to another. If you would rather have ET Book, load it yourself and set <code>font-family</code> on <code>body</code> in your own stylesheet.</p>
+        <ul class="links">
+          <li><a href="https://github.com/edwardtufte/et-book">ET Book</a></li>
+        </ul>
       </section>
 
       <section>
@@ -58,7 +84,7 @@
 
         <h3 id="fundamentals--text">Text</h3>
         <p>Although paper handouts obviously have a pure white background, the web is better served by the use of slightly off-white and off-black colors. This fork uses a warm paper palette: <code>#fffff8</code> for the page and a brown-black <code>#1a1712</code> for the ink, with a warm brown dark mode. Every colour is a <code>--tufte-</code> variable, listed in the README, so a project never needs colours of its own. We stick to the greyscale for text, reserving color for specific, careful use in figures and images, and a dark red accent for ornaments and the current page.</p>
-        <p>In print, Tufte has used the proprietary Monotype Bembo<label for="sn-proprietary-monotype-bembo" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-proprietary-monotype-bembo" class="margin-toggle"/><span class="sidenote">See Tufte’s comment in the <a href="http://www.edwardtufte.com/bboard/q-and-a-fetch-msg?msg_id=0000Vt">Tufte book fonts</a> thread.</span> font. This fork uses the browser’s default serif font. The typeface varies across devices, but the text stays in place because no font needs to download.</p>
+        <p>In print, Tufte has used the proprietary Monotype Bembo<label for="sn-proprietary-monotype-bembo" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-proprietary-monotype-bembo" class="margin-toggle"/><span class="sidenote">See Tufte’s comment in the <a href="http://www.edwardtufte.com/bboard/q-and-a-fetch-msg?msg_id=0000Vt">Tufte book fonts</a> thread.</span> font. This fork uses the browser’s default serif font, for the reasons given under <a href="#differences--et-book">Why not ET Book?</a></p>
         <p class="sans">If you prefer sans-serifs, use the <code>sans</code> class. It relies on Gill Sans, Tufte’s sans-serif font of choice.</p>
         <p>This fork does not put links inside sentences.<label for="mn-gemini" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-gemini" class="margin-toggle"/><span class="marginnote">As upstream does, links are underlined and coloured like the text, since blue links are “crass and distracting”. Taking them out of sentences goes one step further.</span> Inspired by Gemini, where a link can only stand on a line of its own, a link goes either in a sidenote, next to the sentence it belongs to, or in a list of links at the end of its section. Sentences then read the same on screen and on paper, and every link stands on its own, where the reader can see what it is before following it.</p>
         <p>A list of links is a <code>ul</code> with the class <code>links</code>, one link per item. On screen each is marked with &#8658;; on paper its address is printed underneath, so a printout still says where everything is. There is one at the end of this section.</p>
@@ -171,6 +197,20 @@
         <ul class="links">
           <li><a href="http://imagequilts.com/">ImageQuilts</a></li>
           <li><a href="http://www.edwardtufte.com/bboard/q-and-a-fetch-msg?msg_id=0003wk">ET forum announcement thread on ImageQuilts</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="background">Background</h2>
+        <p>Tufte CSS provides tools to style web articles using the ideas demonstrated by Edward Tufte’s books and handouts. Tufte’s style is known for its simplicity, extensive use of sidenotes, tight integration of graphics with text, and carefully chosen typography.</p>
+        <p>Tufte CSS was created by Dave Liepmann and is now an Edward Tufte project. The original idea was cribbed from Tufte-LaTeX and R Markdown’s Tufte Handout format. We give hearty thanks to all the people who have contributed to those projects.</p>
+        <p>If you see anything that Tufte CSS could improve, we welcome your contribution in the form of an issue or pull request on the GitHub project, after reading its contribution guidelines.</p>
+        <p>Finally, a reminder about the goal of this project. The web is not print. Webpages are not books. Therefore, the goal of Tufte CSS is not to say “websites should look like this interpretation of Tufte’s books” but rather “here are some techniques Tufte developed that we’ve found useful in print; maybe you can find a way to make them useful on the web”. Tufte CSS is merely a sketch of one way to implement this particular set of ideas. It should be a starting point, not a design goal, because any project should present their information as best suits their particular circumstances.</p>
+        <ul class="links">
+          <li><a href="http://www.daveliepmann.com">Dave Liepmann</a></li>
+          <li><a href="https://tufte-latex.github.io/tufte-latex/">Tufte-LaTeX</a></li>
+          <li><a href="http://rmarkdown.rstudio.com/tufte_handout_format.html">R Markdown’s Tufte Handout format</a></li>
+          <li><a href="https://github.com/edwardtufte/tufte-css#contributing">Tufte CSS contribution guidelines</a></li>
         </ul>
       </section>
 
