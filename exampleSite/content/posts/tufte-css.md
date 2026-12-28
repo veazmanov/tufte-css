@@ -175,8 +175,6 @@ One obstacle to creating elegant figures on the web is the difficulty of handlin
 </figure>
 ```
 
-{{< iframe src="https://www.youtube.com/embed/YslQ2625TR4" title="Edward Tufte" >}}
-
 You can use this class on a `div` instead of a `figure`, with slightly different results but the same general effect. Experiment and choose depending on your application. In Hugo, the `iframe` shortcode writes the wrapper for you.
 
 ## Code

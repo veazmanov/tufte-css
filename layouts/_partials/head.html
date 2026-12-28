@@ -16,4 +16,8 @@
 {{- /* Apply a stored light/dark choice before the first paint */}}
 <script>try{var t=(document.cookie.match(/(?:^|; )tufte-theme=(light|dark)/)||[])[1]||localStorage.getItem('tufte-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="{{ $base }}tufte.css">
+{{- /* No favicon: say so, or browsers ask for /favicon.ico and get a 404 */}}
+{{- if not (fileExists "static/favicon.ico") }}
+<link rel="icon" href="data:,">
+{{- end }}
 {{- partial "head-extra.html" . }}
