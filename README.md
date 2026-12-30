@@ -30,6 +30,10 @@ Demo: https://tufte.vjbe.net/
 - **A light/dark toggle and a print button**, pinned bottom-left. `theme.js` adds both
   (`data-print-button="false"` leaves the print button out), or uses a `.theme-toggle` /
   `.print-button` already in the page.
+- **ET Book, as WOFF2 only**: about 36 KB a style, and browsers fetch only the styles a page uses. Keep `et-book/`
+  beside `tufte.css`. The browser's serif shows until the font arrives; the `<head>` snippet below
+  keeps that from shifting the page. Serve `*.woff2` with a long `Cache-Control: max-age` if you can. `:root { --tufte-serif: serif; }` in your own
+  stylesheet turns the font off, and nothing is downloaded.
 - **A page footer**: a `<footer>` straight inside `<body>` is set small and muted under a hairline.
 - **Tables as in Tufte's books**: the text's serif, as wide as the content, a hairline under the headings. `class="num"`
   puts numbers on the right; a `<div class="table-wrapper">` lets a wide table scroll on a phone; `fullwidth` on either
@@ -48,13 +52,15 @@ Demo: https://tufte.vjbe.net/
 Link the current major version from tufte.vjbe.net:
 
 ```html
-<link rel="stylesheet" href="https://tufte.vjbe.net/3/tufte.css">
+<link rel="stylesheet" href="https://tufte.vjbe.net/4/tufte.css">
+<!-- optional: show the page once its fonts are ready (two seconds at most), so nothing shifts -->
+<script>(function(r,s){if(!document.fonts)return;s=function(){r.classList.remove('tufte-wait')};r.classList.add('tufte-wait');setTimeout(s,2000);document.addEventListener('DOMContentLoaded',function(){document.body.offsetHeight;document.fonts.ready.then(s,s)})})(document.documentElement)</script>
 <!-- the toggle, print button and "Printed from" line; data-key, data-cookie-domain,
      data-print-button and data-print-source are optional -->
-<script src="https://tufte.vjbe.net/3/theme.js" data-cookie-domain="vjbe.net"></script>
+<script src="https://tufte.vjbe.net/4/theme.js" data-cookie-domain="vjbe.net"></script>
 ```
 
-`/3/` gets every 3.x release; `/3.0.0/` never changes, and `/2/` stays at the last 2.x. Or vendor it as a submodule:
+`/4/` gets every 4.x release; `/4.0.0/` never changes, and `/3/` (no ET Book) stays at the last 3.x. Or vendor it as a submodule:
 
 ```bash
 git submodule add https://github.com/veazmanov/tufte-css.git <web-root>/tufte
@@ -83,7 +89,8 @@ theme = "tufte-css"
 
 [params.tufte]
   cookieDomain = "vjbe.net"        # share the light/dark choice across subdomains
-  # source = "https://tufte.vjbe.net/3/"   # load the released CSS instead of the theme's copy
+  # source = "https://tufte.vjbe.net/4/"   # load the released CSS instead of the theme's copy
+  # etBook = false                 # the browser's serif, and no font download
   # footnotesAsSidenotes = false
   # printButton = false
   # dateFormat = ":date_long"

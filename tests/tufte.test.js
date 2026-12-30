@@ -68,24 +68,62 @@ test('the demo page keeps links out of its sentences', async ({ page }) => {
     expect(inline).toBe(0);
 });
 
-test('tufte.css downloads no fonts', async ({ page }) => {
-    const css = require('fs').readFileSync(path.resolve(__dirname, '..', 'tufte.css'), 'utf8');
-    expect(css).not.toContain('@font-face');
-    await page.goto(fixture('../index'));
-    await expect(page.locator('body')).toHaveCSS('font-family', 'serif');
+const fontRequests = page => {
+    const fonts = [];
+    page.on('request', request => {
+        if (/\.woff2?$/.test(request.url())) fonts.push(path.basename(request.url()));
+    });
+    return fonts;
+};
+
+test('the text is in ET Book, and only the styles in use are fetched', async ({ page }) => {
+    const fonts = fontRequests(page);
+    await page.goto(fixture('et-book'));
+    await expect(page.locator('#text')).toHaveCSS('font-family', /^"?et-book"?, serif$/);
+    await expect(page.locator('#sans')).toHaveCSS('font-family', /^"Gill Sans"/);
+    await expect(page.locator('#code')).toHaveCSS('font-family', /^Consolas/);
+    expect(fonts).toEqual(['et-book-roman.woff2']);
+    // every file tufte.css names exists and is a usable font
+    const loaded = await page.evaluate(async () => {
+        const faces = await Promise.all([...document.fonts].map(font => font.load()));
+        return faces.map(font => font.status);
+    });
+    expect(loaded).toEqual(['loaded', 'loaded', 'loaded']);
 });
 
-test('the demo loads ET Book only after the page, and only for its sample', async ({ page }) => {
-    const fonts = [];
-    let loaded = false;
-    page.on('load', () => { loaded = true; });
-    page.on('request', request => {
-        if (/\.woff2?$/.test(request.url())) fonts.push(loaded);
+test('ET Book uses font-display: swap', async () => {
+    // "optional" never shows the font in Chrome when the server sends no-cache, as tufte.vjbe.net does
+    const css = require('fs').readFileSync(path.resolve(__dirname, '..', 'tufte.css'), 'utf8');
+    expect(css.match(/font-display: \w+;/g)).toEqual(Array(3).fill('font-display: swap;'));
+});
+
+test('the demo page appears only once its fonts have loaded', async ({ page }) => {
+    await page.route('**/*.woff2', async route => {
+        await new Promise(resolve => setTimeout(resolve, 300));
+        await route.continue();
+    });
+    await page.addInitScript(() => {
+        new MutationObserver(() => {
+            if (document.readyState === 'loading' || document.documentElement.classList.contains('tufte-wait')) return;
+            window.fontsWhenShown ??= [...document.fonts].map(font => font.status);
+        }).observe(document, { attributes: true, subtree: true, attributeFilter: ['class'] });
     });
     await page.goto(fixture('../index'));
-    await expect(page.locator('.et-book-status')).toContainText(/ET Book has loaded|download and took|cache/);
-    await expect(page.locator('.et-book-sample')).toHaveCSS('font-family', /ET Book sample/);
-    expect(fonts).toEqual([true]);
+    await expect(page.locator('body')).toHaveCSS('opacity', '1');
+    const fonts = await page.evaluate(() => window.fontsWhenShown);
+    expect(fonts).toContain('loaded');
+    expect(fonts).not.toContain('loading');
+});
+
+test('--tufte-serif: serif turns ET Book off and downloads nothing', async ({ page }) => {
+    const fonts = fontRequests(page);
+    await page.route('**/tests/et-book.html', async route => {
+        const html = require('fs').readFileSync(path.resolve(__dirname, 'et-book.html'), 'utf8');
+        await route.fulfill({ contentType: 'text/html', body: html.replace('</head>', '<style>:root { --tufte-serif: serif; }</style></head>') });
+    });
+    await page.goto(fixture('et-book'), { waitUntil: 'networkidle' });
+    await expect(page.locator('#text')).toHaveCSS('font-family', 'serif');
+    expect(fonts).toEqual([]);
 });
 
 test('a table is as wide as its content, with numbers on the right', async ({ page }) => {

@@ -16,6 +16,12 @@
 {{- /* Apply a stored light/dark choice before the first paint */}}
 <script>try{var t=(document.cookie.match(/(?:^|; )tufte-theme=(light|dark)/)||[])[1]||localStorage.getItem('tufte-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="{{ $base }}tufte.css">
+{{- if eq site.Params.tufte.etBook false }}
+<style>:root { --tufte-serif: serif }</style>
+{{- else }}
+{{- /* Show the page once its fonts are ready, so nothing shifts */}}
+<script>(function(r,s){if(!document.fonts)return;s=function(){r.classList.remove('tufte-wait')};r.classList.add('tufte-wait');setTimeout(s,2000);document.addEventListener('DOMContentLoaded',function(){document.body.offsetHeight;document.fonts.ready.then(s,s)})})(document.documentElement)</script>
+{{- end }}
 {{- /* No favicon: say so, or browsers ask for /favicon.ico and get a 404 */}}
 {{- if not (fileExists "static/favicon.ico") }}
 <link rel="icon" href="data:,">

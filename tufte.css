@@ -1,5 +1,32 @@
 @charset "UTF-8";
 
+/* [vjbe] ET Book as WOFF2 only, about 36 KB a style; browsers fetch just the styles a page uses. Keep et-book/ beside
+   this file. For the browser's serif and no download, set --tufte-serif: serif.
+   ET Book: https://github.com/edwardtufte/et-book (MIT, see et-book/LICENSE) */
+@font-face {
+    font-family: "et-book";
+    src: url("et-book/et-book-roman.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "et-book";
+    src: url("et-book/et-book-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "et-book";
+    src: url("et-book/et-book-bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* [vjbe] Border-box sizing everywhere, so padding and borders never push an element past its width */
 *,
 *::before,
@@ -12,6 +39,7 @@
    Override any of them in your own CSS; a project should not need colours of its own. */
 :root {
     color-scheme: light;
+    --tufte-serif: "et-book", serif; /* the text */
     --tufte-bg: #fffff8;          /* the page */
     --tufte-paper: #fdfaef;       /* a sheet on the page: cards, plaques */
     --tufte-paper-edge: #e7dfc9;
@@ -72,12 +100,19 @@ html {
     background-color: var(--tufte-bg);
 }
 
+/* [vjbe] Set by the <head> snippet in the README, which shows the page once its fonts are ready, so nothing shifts */
+@media screen {
+    .tufte-wait body {
+        opacity: 0;
+    }
+}
+
 body {
     width: 87.5%;
     margin-left: auto;
     margin-right: auto;
     padding-left: 12.5%;
-    font-family: serif;
+    font-family: var(--tufte-serif);
     background-color: var(--tufte-bg);
     color: var(--tufte-ink);
     max-width: 1400px;

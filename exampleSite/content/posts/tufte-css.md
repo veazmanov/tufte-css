@@ -4,7 +4,7 @@ subtitle: "Victor Azmanov, after Dave Liepmann"
 date: 2026-11-21
 ---
 
-{{< newthought >}}Tufte CSS is a stylesheet{{< /newthought >}} that makes a web page read like one of Edward Tufte’s books: a calm column of text, notes in the margin beside the sentence they belong to, and pictures close to the words about them. This is Victor Azmanov’s fork of Dave Liepmann’s original, here as a Hugo theme. It downloads no fonts, prints well, and lets the reader choose between light and dark.
+{{< newthought >}}Tufte CSS is a stylesheet{{< /newthought >}} that makes a web page read like one of Edward Tufte’s books: a calm column of text, notes in the margin beside the sentence they belong to, and pictures close to the words about them. This is Victor Azmanov’s fork of Dave Liepmann’s original, here as a Hugo theme. It sets the text in ET Book, prints well, and lets the reader choose between light and dark.
 
 Try the two buttons at the bottom left. One switches between light and dark; until you use it, the page follows your system. The other prints the page, always dark on white, with the address of every external link.
 {.no-print}
@@ -22,9 +22,9 @@ Without Hugo, add these two tags to your HTML document’s `head` block. The sec
 
 ```html
 <link rel="stylesheet"
-      href="https://tufte.vjbe.net/3/tufte.css">
+      href="https://tufte.vjbe.net/4/tufte.css">
 <script defer
-        src="https://tufte.vjbe.net/3/theme.js"></script>
+        src="https://tufte.vjbe.net/4/theme.js"></script>
 ```
 
 Now you just have to use the provided CSS rules, and the Tufte CSS conventions described in this document. For best results, View Source and Inspect Element frequently.
@@ -40,7 +40,7 @@ echo 'theme = "tufte-css"' >> hugo.toml
 
 The layout, the sidenotes and the class names come from the original, so most of what you know about one applies to the other. These are the main changes:
 
-- **Fonts.** The original downloads ET Book. This fork uses the browser’s own serif, so there is nothing to download.
+- **Fonts.** Both use ET Book. This fork sends it only as WOFF2, the smallest format, and one variable turns it off.
 - **Dark mode.** Both follow the reader’s system. This fork adds a button to override it.
 - **Colours.** The original’s are fixed. This fork has a warm palette, set with `--tufte-` variables you can change.
 - **Links.** The original puts them inside sentences. This fork puts them in sidenotes, or in a list at the end of a section.
@@ -49,17 +49,17 @@ The layout, the sidenotes and the class names come from the original, so most of
 - **JavaScript.** The original has none. This fork has one small optional script, for the buttons and printing.
 - **Hugo.** This fork also works as a Hugo theme.
 
-### Why not ET Book? {#differences--et-book}
+### Why ET Book? {#differences--et-book}
 
-ET Book is a beautiful typeface, and we think it is a good choice for a PDF, where the font travels inside the file and the page looks the same everywhere. The web is different: every reader has to download the font before seeing it. Each style of ET Book is about 44 KB, and the original uses up to four of them. When the font arrives late, the text changes shape while you are reading it.
+Tufte’s books are set in Bembo, and ET Book was made to bring that look to the screen. It is a large part of why a page in this style feels like a book, so this stylesheet uses it, as the original does. Versions 2.3.1 to 3.0 of this fork left it out to keep pages small.
 
-We think a web page should send as little as possible, so this fork uses the serif font the reader already has. The text appears at once and stays put. The cost is that the page looks slightly different from one device to another. If you would rather have ET Book, load it yourself and set `font-family` on `body` in your own stylesheet.
+It costs less than it used to. The fonts come only in WOFF2, the smallest format, at about 36 KB a style, and a browser fetches only the styles a page uses. The theme shows a page once its fonts are ready, or after two seconds at most, so the text does not shift.
 
-Judge for yourself. Here is the same sentence twice. Once the rest of this page had loaded, it downloaded one style of ET Book in the background, just for the second.
+If you would rather send no fonts at all, set `etBook = false` under `[params.tufte]` in `hugo.toml`.
+
+Judge for yourself. Here is the same sentence in both:
 
 {{< et-book-sample >}}
-
-Is the difference worth the download? A page in the original style can need up to four of these.
 
 - [ET Book](https://github.com/edwardtufte/et-book)
 {.links}
@@ -84,7 +84,7 @@ As a bonus, this excerpt regarding the use of headings provides an example of bl
 
 Although paper handouts obviously have a pure white background, the web is better served by the use of slightly off-white and off-black colors. This fork uses a warm paper palette: `#fffff8` for the page and a brown-black `#1a1712` for the ink, with a warm brown dark mode. Every colour is a `--tufte-` variable, listed in the README, so a project never needs colours of its own. We stick to the greyscale for text, reserving color for specific, careful use in figures and images, and a dark red accent for ornaments and the current page.
 
-In print, Tufte has used the proprietary Monotype Bembo[^bembo] font. This fork uses the browser’s default serif font, for the reasons given under [Why not ET Book?](#differences--et-book)
+In print, Tufte has used the proprietary Monotype Bembo[^bembo] font. This page uses ET Book, for the reasons given under [Why ET Book?](#differences--et-book)
 
 If you prefer sans-serifs, use the `sans` class. It relies on Gill Sans, Tufte’s sans-serif font of choice.
 {.sans}
