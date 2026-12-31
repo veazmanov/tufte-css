@@ -28,7 +28,7 @@
 [params.tufte]
   # Where tufte.css and theme.js come from:
   #   ""  (the default) the copy in this theme, served from /tufte/
-  #   "https://tufte.vjbe.net/4/" the latest 4.x release instead
+  #   "https://tufte.vjbe.net/5/" the latest 5.x release instead
   source = ""
   # Set the text in ET Book (about 36 KB a style); false uses the browser's serif and downloads no fonts
   etBook = true
@@ -38,5 +38,3 @@
   footnotesAsSidenotes = true
   # Turn txt-publish label notes ([W1H] in the text, a "[W1H] …" paragraph later) into sidenotes
   labelNotes = true
-  # Show the print button beside the theme toggle
-  printButton = true

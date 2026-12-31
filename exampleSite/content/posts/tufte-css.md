@@ -6,7 +6,7 @@ date: 2026-11-21
 
 {{< newthought >}}Tufte CSS is a stylesheet{{< /newthought >}} that makes a web page read like one of Edward Tufte’s books: a calm column of text, notes in the margin beside the sentence they belong to, and pictures close to the words about them. This is Victor Azmanov’s fork of Dave Liepmann’s original, here as a Hugo theme. It sets the text in ET Book, prints well, and lets the reader choose between light and dark.
 
-Try the two buttons at the bottom left. One switches between light and dark; until you use it, the page follows your system. The other prints the page, always dark on white, with the address of every external link.
+Try the button at the bottom left. It switches between light and dark; until you use it, the page follows your system. Then print the page: it always comes out dark on white, with the address of every external link.
 {.no-print}
 
 This page is the fork's demo page written in Markdown, so it shows how each feature is written for Hugo as well as how it looks.
@@ -18,13 +18,13 @@ This page is the fork's demo page written in Markdown, so it shows how each feat
 
 ## Getting Started
 
-Without Hugo, add these two tags to your HTML document’s `head` block. The second is optional: it adds the light/dark and print buttons.
+Without Hugo, add these two tags to your HTML document’s `head` block. The second is optional: it adds the light/dark button, and a line on printouts saying where the page came from.
 
 ```html
 <link rel="stylesheet"
-      href="https://tufte.vjbe.net/4/tufte.css">
+      href="https://tufte.vjbe.net/5/tufte.css">
 <script defer
-        src="https://tufte.vjbe.net/4/theme.js"></script>
+        src="https://tufte.vjbe.net/5/theme.js"></script>
 ```
 
 Now you just have to use the provided CSS rules, and the Tufte CSS conventions described in this document. For best results, View Source and Inspect Element frequently.
@@ -46,7 +46,7 @@ The layout, the sidenotes and the class names come from the original, so most of
 - **Links.** The original puts them inside sentences. This fork puts them in sidenotes, or in a list at the end of a section.
 - **Tables.** The original leaves them mostly plain. This fork sets them like the tables in Tufte’s books.
 - **Printing.** The original has no print styles. This fork keeps the sidenotes on paper and prints the address of every external link.
-- **JavaScript.** The original has none. This fork has one small optional script, for the buttons and printing.
+- **JavaScript.** The original has none. This fork has one small optional script, for the light/dark button and printing.
 - **Hugo.** This fork also works as a Hugo theme.
 
 ### Why ET Book? {#differences--et-book}

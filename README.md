@@ -27,9 +27,8 @@ Demo: https://tufte.vjbe.net/
   sidenote or in a `<ul class="links">` at the end of its section (marked ⇒, address printed
   underneath on paper). Internal `#` links may stay in the text; `theme.js` warns in the console
   about any other link inside a paragraph. Links are the colour of the text, underlined; set `--tufte-link` / `--tufte-link-visited` to colour them.
-- **A light/dark toggle and a print button**, pinned bottom-left. `theme.js` adds both
-  (`data-print-button="false"` leaves the print button out), or uses a `.theme-toggle` /
-  `.print-button` already in the page.
+- **A light/dark toggle**, pinned bottom-left. `theme.js` adds it, or uses a `.theme-toggle` already in
+  the page.
 - **ET Book, as WOFF2 only**: about 36 KB a style, and browsers fetch only the styles a page uses. Keep `et-book/`
   beside `tufte.css`. The browser's serif shows until the font arrives; the `<head>` snippet below
   keeps that from shifting the page. Serve `*.woff2` with a long `Cache-Control: max-age` if you can. `:root { --tufte-serif: serif; }` in your own
@@ -52,15 +51,14 @@ Demo: https://tufte.vjbe.net/
 Link the current major version from tufte.vjbe.net:
 
 ```html
-<link rel="stylesheet" href="https://tufte.vjbe.net/4/tufte.css">
+<link rel="stylesheet" href="https://tufte.vjbe.net/5/tufte.css">
 <!-- optional: show the page once its fonts are ready (two seconds at most), so nothing shifts -->
 <script>(function(r,s){if(!document.fonts)return;s=function(){r.classList.remove('tufte-wait')};r.classList.add('tufte-wait');setTimeout(s,2000);document.addEventListener('DOMContentLoaded',function(){document.body.offsetHeight;document.fonts.ready.then(s,s)})})(document.documentElement)</script>
-<!-- the toggle, print button and "Printed from" line; data-key, data-cookie-domain,
-     data-print-button and data-print-source are optional -->
-<script src="https://tufte.vjbe.net/4/theme.js" data-cookie-domain="vjbe.net"></script>
+<!-- the toggle and "Printed from" line; data-key, data-cookie-domain and data-print-source are optional -->
+<script src="https://tufte.vjbe.net/5/theme.js" data-cookie-domain="vjbe.net"></script>
 ```
 
-`/4/` gets every 4.x release; `/4.0.0/` never changes, and `/3/` (no ET Book) stays at the last 3.x. Or vendor it as a submodule:
+`/5/` gets every 5.x release; `/5.0.0/` never changes. Older majors stay as they were: `/4/` has a print button, `/3/` has that and no ET Book. Or vendor it as a submodule:
 
 ```bash
 git submodule add https://github.com/veazmanov/tufte-css.git <web-root>/tufte
@@ -89,10 +87,9 @@ theme = "tufte-css"
 
 [params.tufte]
   cookieDomain = "vjbe.net"        # share the light/dark choice across subdomains
-  # source = "https://tufte.vjbe.net/4/"   # load the released CSS instead of the theme's copy
+  # source = "https://tufte.vjbe.net/5/"   # load the released CSS instead of the theme's copy
   # etBook = false                 # the browser's serif, and no font download
   # footnotesAsSidenotes = false
-  # printButton = false
   # dateFormat = ":date_long"
 
 [markup.goldmark.parser.attribute]

@@ -1,6 +1,6 @@
 {
   "name": "tufte-css-vjbe",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "Style web pages like Edward Tufte’s books and handouts: ET Book, sidenotes in the margin, dark mode and print styles. A fork of Tufte CSS by Dave Liepmann.",
   "repository": {
     "type": "git",

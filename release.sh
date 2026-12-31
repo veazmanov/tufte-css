@@ -3,7 +3,7 @@
 #
 # Lays out dist/ as
 #   /                 the demo page and the latest release
-#   /<major>/         the latest release of that major version, e.g. /4/tufte.css  <- link to this
+#   /<major>/         the latest release of that major version, e.g. /5/tufte.css  <- link to this
 #   /<version>/       a fixed copy that never changes, e.g. /2.0.0/tufte.css
 # then rsyncs it with `deploy dist tufte` and tags the commit v<version>.
 set -euo pipefail

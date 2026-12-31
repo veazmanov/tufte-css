@@ -19,7 +19,7 @@
       <section>
         <p><span class="newthought">Tufte CSS is a stylesheet</span> that makes a web page read like one of Edward Tufte’s books: a calm column of text, notes in the margin beside the sentence they belong to, and pictures close to the words about them. You write ordinary HTML, add one stylesheet, and use a handful of class names. This page is made with it, and shows each feature with the code behind it.</p>
         <p>This is Victor Azmanov’s fork of Dave Liepmann’s original. It sets the text in ET Book, prints well, and lets the reader choose between light and dark.</p>
-        <p class="no-print">Try the two buttons at the bottom left. One switches between light and dark; until you use it, the page follows your system. The other prints the page, always dark on white, with the address of every external link.</p>
+        <p class="no-print">Try the button at the bottom left. It switches between light and dark; until you use it, the page follows your system. Then print the page: it always comes out dark on white, with the address of every external link.</p>
         <p class="print-source"></p>
         <ul class="links">
           <li><a href="https://github.com/veazmanov/tufte-css">This fork: veazmanov/tufte-css</a></li>
@@ -32,11 +32,11 @@
         <p>Add these two tags to your HTML document’s <code>head</code> block:</p>
 
         <pre><code>&lt;link rel="stylesheet"
-      href="https://tufte.vjbe.net/4/tufte.css"&gt;
+      href="https://tufte.vjbe.net/5/tufte.css"&gt;
 &lt;script defer
-        src="https://tufte.vjbe.net/4/theme.js"&gt;&lt;/script&gt;</code></pre>
+        src="https://tufte.vjbe.net/5/theme.js"&gt;&lt;/script&gt;</code></pre>
 
-        <p>The first is Tufte CSS. The second is optional: it adds the light/dark and print buttons. These addresses always give you the latest 4.x release. To keep your own copy instead, download <code>tufte.css</code>, <code>theme.js</code> and the <code>et-book</code> folder from the repository and link to those.</p>
+        <p>The first is Tufte CSS. The second is optional: it adds the light/dark button, and a line on printouts saying where the page came from. These addresses always give you the latest 5.x release. To keep your own copy instead, download <code>tufte.css</code>, <code>theme.js</code> and the <code>et-book</code> folder from the repository and link to those.</p>
         <p>Then write your page inside an <code>article</code>, with a <code>section</code> for each part:</p>
 
         <pre><code>&lt;body&gt;
@@ -62,7 +62,7 @@
           <li><strong>Links.</strong> The original puts them inside sentences. This fork puts them in sidenotes, or in a list at the end of a section.</li>
           <li><strong>Tables.</strong> The original leaves them mostly plain. This fork sets them like the tables in Tufte’s books.</li>
           <li><strong>Printing.</strong> The original has no print styles. This fork keeps the sidenotes on paper and prints the address of every external link.</li>
-          <li><strong>JavaScript.</strong> The original has none. This fork has one small optional script, for the buttons and printing.</li>
+          <li><strong>JavaScript.</strong> The original has none. This fork has one small optional script, for the light/dark button and printing.</li>
           <li><strong>Hugo.</strong> This fork also works as a Hugo theme.</li>
         </ul>
         <h3 id="differences--et-book">Why ET Book?</h3>

@@ -148,3 +148,12 @@ test('a wide table is not cut off on paper', async ({ page }) => {
     await expect(page.locator('#wide')).toHaveCSS('overflow-x', 'visible');
     expect(await page.$eval('#wide table', el => el.getBoundingClientRect().right <= window.innerWidth)).toBe(true);
 });
+
+test('theme.js adds the light/dark button and no other', async ({ page }) => {
+    await page.goto(fixture('../index'));
+    await expect(page.locator('button')).toHaveCount(1);
+    const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const before = await background();
+    await page.locator('.theme-toggle').click();
+    expect(await background()).not.toBe(before);
+});

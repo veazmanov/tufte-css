@@ -649,8 +649,7 @@ body > footer ul {
 /* ===================================================================
    [vjbe] Light/dark toggle (theme.js), pinned to the bottom-left corner
    =================================================================== */
-.theme-toggle,
-.print-button {
+.theme-toggle {
     position: fixed;
     left: max(1rem, env(safe-area-inset-left));
     bottom: max(1rem, env(safe-area-inset-bottom));
@@ -674,18 +673,11 @@ body > footer ul {
     display: none;
 }
 
-/* [vjbe] A print button (<button class="print-button" onclick="print()">), sitting just right of the toggle */
-.print-button {
-    left: calc(max(1rem, env(safe-area-inset-left)) + 3rem);
-}
-
-.theme-toggle:hover,
-.print-button:hover {
+.theme-toggle:hover {
     color: var(--tufte-ink);
 }
 
-.theme-toggle svg,
-.print-button svg {
+.theme-toggle svg {
     width: 1.05rem;
     height: 1.05rem;
 }
@@ -763,7 +755,6 @@ body > footer ul {
     }
 
     .theme-toggle,
-    .print-button,
     .no-print,
     label.margin-toggle:not(.sidenote-number),
     iframe {
