@@ -6,6 +6,9 @@ the vjbe.net projects so none of them keeps its own copy. Changes are marked `[v
 
 Demo: https://tufte.vjbe.net/
 
+This is a personal project and still changes: the look can shift between minor releases. If a page must
+never change, link a fixed version such as `/5.0.0/`. The version number is higher than the project is mature.
+
 - **`box-sizing: border-box`** on everything (mobile gutters narrowed to match).
 - **A warm paper palette, with dark mode, as variables.** It follows the system setting, and
   `<html data-theme="light|dark">` overrides it. Projects should use these rather than colours of their own:
@@ -113,7 +116,8 @@ hugo server -s exampleSite --themesDir ../.. -t tufte-css
 
 ### Releasing
 
-1. Bump `version` in `package.json` (major for anything that changes how existing pages look).
+1. Bump `version` in `package.json`. Changes to how things look are a minor release. A major one is only for what
+   would break a page, such as renaming a class or needing different HTML; the plan is to stay on 5.x.
 2. `npm test` (rebuilds `tufte.min.css`), then commit.
 3. `npm run release`: runs the tests again and stops if any fail, builds `dist/`, deploys it with `deploy dist tufte`, tags and pushes `v<version>`.
 
